@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-11-30
+
+### Maintenance
+- Security: fixed 2 moderate advisories in the transitive `@modelcontextprotocol/sdk` -> `hono`/`@hono/node-server` chain via `npm audit fix` (`hono` 4.13.13 -> 4.13.23, `@hono/node-server` 2.1.5 -> 2.1.11): GHSA-qv5m-9pm6-hqp3, GHSA-jpvv-r467-5p4w, GHSA-4m76-xfj5-7975, GHSA-h7mg-cq63-vhpq, GHSA-3gg2-335m-rxc6, GHSA-46wx-v44x-9hh2, GHSA-4h7h-rv7c-7m2v.
+- Dependencies: bumped `@types/node` 26.6.6 -> 26.6.11 and `vitest` 5.1.0 -> 5.1.2 (in-range patch/minor).
+- This absorbs Dependabot PR #12 (`@hono/node-server` 2.1.5 -> 2.1.11), PR #13 (`hono` 4.13.13 -> 4.13.21) and PR #14 (`vitest` 5.1.0 -> 5.1.1), which auto-close.
+- CI: bumped `actions/checkout` from `v4` to `v7` in `registry-publish.yml` to match the pin already used in the rest of the workflows (same change proposed in Dependabot PR #2).
+- Still known, not fixed: the `minimatch` advisory (GHSA-g3hv-75wg-m249) noted below remains — `readdir-glob` still declares `^10.2.2`, which does not reach the patched `11.0.1+`, and the only available fix (`npm audit fix --force`) would downgrade the direct dependency `webdriverio` to a different major, which is out of scope for this maintenance pass.
+
 ## [0.2.0] - 2026-11-11
 
 ### Security

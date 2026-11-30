@@ -14,7 +14,7 @@ export const ALL_TOOLS: ToolDef[] = [...readTools, ...writeTools, ...adminTools]
 export function buildServer(config: AppConfig): { server: McpServer; client: IosClient; enabled: string[] } {
   const policy = new SecurityPolicy(config.security);
   const client = new IosClient(config.connection);
-  const server = new McpServer({ name: "mcp-ios", version: "0.2.0" });
+  const server = new McpServer({ name: "mcp-ios", version: "0.2.1" });
   const confirmer = makeConfirmer(server, {
     name: "mcp-ios",
     requireHuman: config.security.requireHumanApproval,

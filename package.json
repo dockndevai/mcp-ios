@@ -1,7 +1,7 @@
 {
   "name": "@dockndevai/mcp-ios",
   "mcpName": "io.github.dockndevai/mcp-ios",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Model Context Protocol server to drive a physical iPhone/iPad over Appium + WebDriverAgent (XCUITest) — screenshots, taps, typing, swipes, app launch, Shortcuts — safe-by-default with access modes and gated destructive ops.",
   "type": "module",
   "license": "MIT",
@@ -50,9 +50,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "tsx": "^4.19.2",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.4"
+    "vitest": "^5.1.2"
   }
 }
