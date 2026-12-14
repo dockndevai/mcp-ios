@@ -15,6 +15,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Security: fixed 1 critical and 3 moderate advisories via `npm audit fix`: `cross-spawn` 7.0.6 -> 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f), `glob` 14.0.4 -> 14.0.8 and its `minimatch` 11.0.7 -> 11.0.10 (GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g), and `ws` 8.22.2 -> 8.23.1 (GHSA-37g9-w4hg-h9qr). This absorbs Dependabot PR #15 (`glob` 14.0.4 -> 14.0.7), which auto-closes.
 - Still known, not fixed: `minimatch` 7.0.0-11.0.7 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4) reached through `webdriverio` -> `archiver@8.0.0` -> `readdir-glob@3.0.0`. `archiver@8.0.0` is the latest release and still pins `readdir-glob` to `^3.0.0`; the patched `readdir-glob@4.0.0` (which pulls in fixed `minimatch`) falls outside that range, and `archiver` has not released a version compatible with it. npm's only offered fix (`npm audit fix --force`) would downgrade the direct dependency `webdriverio` to `9.31.9`, a different major, so it was left for a human. Dependabot PR #2 (`actions/checkout` v4 -> v7 in `registry-publish.yml`) is already matched by main's current pin and will auto-close.
 
+### Maintenance — 2026-12-14
+- Weekly dependency/security maintenance: bumped `@types/node` 26.6.11 -> 26.6.12 and `tsx` 4.19.2 -> 4.23.16 (in-range patch).
+- Still known, not fixed (unchanged from last pass): 8 moderate advisories via `webdriverio@10.2.0` (the latest `10.x`) pulling unpatched `css-what` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, via `cheerio`/`cheerio-select`/`css-select`) and unpatched `minimatch` (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, via `archiver`/`readdir-glob`). The patched versions (`css-what@8.1.0+`, `minimatch@11.0.8+`) fall outside the semver ranges their direct parents (`cheerio-select`/`css-select` pin `css-what@^6.1.0`; `readdir-glob@3.0.0` pins `minimatch@^10.2.2`) declare, so no `overrides` entry is semver-safe, and the only offered fix (`npm audit fix --force`) still downgrades the direct dependency `webdriverio` to `8.46.0`, a major version regression. Left for a human.
+- Dependabot PR #2 (`actions/checkout` 4 -> 7 in `registry-publish.yml`) remains open but stale — main's `registry-publish.yml` already pins `actions/checkout@v7`; the PR's single commit adds nothing new and should auto-close (or can be closed manually) on GitHub's next sync.
+- No new Dependabot PRs; GitHub Actions pins unchanged (already current).
+
 ## [0.2.0] - 2026-11-11
 
 ### Security
