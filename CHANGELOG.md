@@ -21,6 +21,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Dependabot PR #2 (`actions/checkout` 4 -> 7 in `registry-publish.yml`) remains open but stale — main's `registry-publish.yml` already pins `actions/checkout@v7`; the PR's single commit adds nothing new and should auto-close (or can be closed manually) on GitHub's next sync.
 - No new Dependabot PRs; GitHub Actions pins unchanged (already current).
 
+### Maintenance — 2026-12-21
+- Weekly dependency/security maintenance: bumped `@modelcontextprotocol/sdk` 1.32.2 -> 1.32.3 and `typescript` 7.0.2 -> 7.1.2 (in-range patch/minor via `npm update`).
+- Still known, not fixed (unchanged from last pass): the same 8 moderate advisories via `webdriverio@10.2.0` (still the latest `10.x`) pulling unpatched `css-what` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) and unpatched `minimatch` (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). Re-checked: `css-select@5.2.2` (latest `5.x`) still pins `css-what@^6.1.0` and `readdir-glob@3.0.0` (archiver's only compatible release) still pins `minimatch@^10.2.2`, both ranges excluding the patched releases. Only fix remains `npm audit fix --force` -> `webdriverio@8.46.0`, a major regression. Left for a human.
+- Dependabot PR #2 (`actions/checkout` 4 -> 7) remains open and stale; main already pins `v7` everywhere. No new Dependabot PRs. GitHub Actions pins unchanged (already current, no deprecated majors).
+
 ## [0.2.0] - 2026-11-11
 
 ### Security
